@@ -76,6 +76,11 @@ jobs:
           # Override parent .gitignore so upload-pages-artifact includes all files
           echo "" > site/public/.gitignore
 
+      - name: Audit search discovery
+        run: |
+          python3 -I .github/discovery/test_audit.py
+          python3 -I .github/discovery/audit.py "site/public" https://lbliii.github.io/bengal/ \
+            --baseline .github/discovery/baseline.json
       - name: Include Search Console verification in the Pages artifact
         run: |
           printf '%s\n' 'google-site-verification: google5f2426d7aeb66519.html' > "site/public/google5f2426d7aeb66519.html"
