@@ -76,6 +76,10 @@ jobs:
           # Override parent .gitignore so upload-pages-artifact includes all files
           echo "" > site/public/.gitignore
 
+      - name: Include Search Console verification in the Pages artifact
+        run: |
+          printf '%s\n' 'google-site-verification: google5f2426d7aeb66519.html' > "site/public/google5f2426d7aeb66519.html"
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:

@@ -1,7 +1,7 @@
 ---
 title: Bengal
-description: A static site generator written in Python.
-template: home.html
+description: "Build a static site from Markdown, Jupyter notebooks and Python API references. Preview edits locally and rebuild only the pages affected."
+template: project_home.html
 weight: 100
 type: page
 draft: false
@@ -37,7 +37,7 @@ A structured reactive stack — every layer written in pure Python for 3.14t fre
 | | | | |
 |--:|---|---|---|
 | **ᓚᘏᗢ** | **Bengal** | Static site generator ← You are here | [Docs](https://lbliii.github.io/bengal/) |
-| **∿∿** | [Purr](https://github.com/lbliii/purr) | Content runtime | — |
+| | [Furatena](https://furatena.dev/) | Documentation publishing | [Test retrieval](https://furatena.dev/agents/) |
 | **⌁⌁** | [Chirp](https://github.com/lbliii/chirp) | Web framework | [Docs](https://lbliii.github.io/chirp/) |
 | **=^..^=** | [Pounce](https://github.com/lbliii/pounce) | ASGI server | [Docs](https://lbliii.github.io/pounce/) |
 | **)彡** | [Kida](https://github.com/lbliii/kida) | Template engine | [Docs](https://lbliii.github.io/kida/) |
