@@ -203,5 +203,5 @@ For regular content, users expect links to stay within their current version.
 
 ## Next Steps
 
-- [Version Directives](../directives/) — Mark version-specific content
+- [[docs/build-sites/structure/versioning/directives|Version Directives]] — Mark version-specific content
 - [Versioning Overview](./_index.md) — Full versioning documentation

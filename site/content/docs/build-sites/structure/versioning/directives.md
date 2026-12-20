@@ -315,6 +315,6 @@ Don't annotate every minor change—it creates noise.
 
 ## Next Steps
 
-- [Cross-Version Links](../cross-version-links/) — Link between versions
-- [Folder Mode](../folder-mode/) — Set up folder-based versioning
-- [Git Mode](../git-mode/) — Set up git-based versioning
+- [[docs/build-sites/structure/versioning/cross-version-links|Cross-Version Links]] — Link between versions
+- [[docs/build-sites/structure/versioning/folder-mode|Folder Mode]] — Set up folder-based versioning
+- [[docs/build-sites/structure/versioning/git-mode|Git Mode]] — Set up git-based versioning
