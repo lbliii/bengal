@@ -704,8 +704,8 @@ Supported operations: `fill`, `fit`, `resize`, format conversion (WebP, AVIF), q
 
 ## Related Migration Guides
 
-- [From Jekyll](./from-jekyll.md) - Similar shortcode-to-directive conversion patterns
-- [From Docusaurus](./from-docusaurus.md) - MDX component migration
+- [[docs/tutorials/migration/from-jekyll|From Jekyll]] - Similar shortcode-to-directive conversion patterns
+- [[docs/tutorials/migration/from-docusaurus|From Docusaurus]] - MDX component migration
 - [Migration Overview](./) - Common migration patterns across all platforms
 
 ## Next Steps

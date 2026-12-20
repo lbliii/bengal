@@ -404,6 +404,6 @@ Views are filters on sections or site. You can still access raw data:
 
 :::{seealso}
 - [Template Functions](/docs/build-sites/customize/templating/functions/) — All available filters
-- [OpenAPI Autodoc](../../extend/sources/autodoc.md) — Generating API docs
-- [Taxonomy fields](../../structure/organization/frontmatter.md#taxonomy-fields) — Tags, categories, and custom taxonomies
+- [[docs/build-sites/extend/sources/autodoc|OpenAPI Autodoc]] — Generating API docs
+- [[docs/build-sites/structure/organization/frontmatter#taxonomy-fields|Taxonomy fields]] — Tags, categories, and custom taxonomies
 :::

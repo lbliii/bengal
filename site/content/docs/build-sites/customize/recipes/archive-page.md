@@ -255,7 +255,7 @@ Quick navigation showing years with counts:
 
 :::{seealso}
 
-- [Template Functions Reference](/docs/reference/template-functions/#group_by_year) — Grouping filters
+- [[docs/reference/template-functions/collection-filters#group_by_year|Template Functions Reference]] — Grouping filters
 - [Group by Category](/docs/build-sites/customize/recipes/group-by-category/) — Category grouping
 
 :::

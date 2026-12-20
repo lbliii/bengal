@@ -116,4 +116,4 @@ Packages register via the `bengal.capabilities` entry point. See
 ## Related
 
 - [[docs/build-sites/customize/capabilities-vs-theme|Capabilities vs theme features]]
-- [[docs/build-sites/extend/plugins#runtime-capabilities-diagram--math-vendors|Authoring a capability package]]
+- [[docs/build-sites/extend/plugins#runtime-capabilities-diagram-math-vendors|Authoring a capability package]]

@@ -330,7 +330,7 @@ Visit a blog post page to see your custom template in action.
 ## Next Steps
 
 - [Add Custom Filters](/docs/build-sites/customize/templating/kida/add-custom-filter.md) — Extend Kida with your own filters
-- [Use Pattern Matching](/docs/build-sites/customize/templating/kida/syntax/operators/#pattern-matching) — Clean up conditional logic
+- [[docs/build-sites/customize/templating/kida/syntax/blocks#pattern-matching|Use Pattern Matching]] — Clean up conditional logic
 - [Cache Fragments](/docs/build-sites/customize/templating/kida/caching/fragments/) — Improve performance
 
 :::{seealso}

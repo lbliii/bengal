@@ -281,6 +281,6 @@ sections:
 
 ## Next Steps
 
-- [Cross-Version Links](./cross-version-links.md) — Link between versions
-- [Version Directives](./directives.md) — Mark version-specific content
-- [Git Mode](./git-mode.md) — Alternative: build from branches
+- [[docs/build-sites/structure/versioning/cross-version-links|Cross-Version Links]] — Link between versions
+- [[docs/build-sites/structure/versioning/directives|Version Directives]] — Mark version-specific content
+- [[docs/build-sites/structure/versioning/git-mode|Git Mode]] — Alternative: build from branches

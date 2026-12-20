@@ -207,6 +207,6 @@ For documentation sites that need regular review:
 ```
 
 :::{seealso}
-- [Template Functions Reference](/docs/reference/template-functions/#date-filters) — Date filters
-- [Template Functions Reference](/docs/reference/template-functions/#age-properties) — Age properties
+- [[docs/reference/template-functions/string-date-filters#date-filters|Template Functions Reference]] — Date filters
+- [[docs/reference/template-functions/page-properties#age-properties|Template Functions Reference]] — Age properties
 :::

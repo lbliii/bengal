@@ -1,17 +1,10 @@
 ---
-
-
 title: Notebook Setup Guide
 description: Step-by-step guide to adding Jupyter notebooks to your Bengal site
 weight: 5
 aliases:
   - /docs/content/authoring/notebooks/setup/
-aliases:
-  - /docs/build-sites/write/authoring/notebooks/setup/
-  - /docs/content/authoring/notebooks/setup/
 ---
-
-# Notebook Setup Guide
 
 This guide walks you through adding Jupyter notebooks to your Bengal site as an end user. No conversion tools, no extra dependencies—just drop `.ipynb` files and build.
 
@@ -114,6 +107,9 @@ Notebooks are included in search, sitemaps, and the site index—same as regular
 ---
 
 ## Troubleshooting
+
+**A chart appears in Jupyter but disappears after publishing?** [[docs/build-sites/write/authoring/notebooks#why-a-jupyter-chart-disappears-on-a-static-page|Check which formats the cell saved]]
+before changing the page template.
 
 **Download button missing?** The `.ipynb` is copied to output automatically. If the button doesn't appear, check that the page has a valid `source_path` (e.g. the notebook was discovered from your content dir).
 
