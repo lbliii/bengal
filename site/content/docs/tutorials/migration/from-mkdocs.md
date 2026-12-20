@@ -1,7 +1,7 @@
 ---
-title: From MkDocs
+title: Migrate from MkDocs to Bengal and check your old URLs
 nav_title: MkDocs
-description: Onboarding guide for MkDocs and Material for MkDocs users migrating to Bengal
+description: Build the same page in MkDocs and Bengal, check the old link, then move Material navigation, Markdown extensions and configuration.
 weight: 15
 tags:
 - persona-migrator
@@ -16,15 +16,50 @@ keywords:
 - python documentation
 ---
 
-# Bengal for MkDocs Users
+# Migrate from MkDocs to Bengal and check your old URLs
 
+Keep a copy of your MkDocs build while you move the handbook. Start with
+a link readers already use, then compare the Markdown extensions, navigation
+and theme on that page. For steps shared by all platforms, see the
+[[docs/tutorials/migration|migration hub]].
 
-:::{note}
-**Do I need this?** Yes when migrating from MkDocs. For shared steps across
-all platforms, start at [[docs/tutorials/migration|Migration hub]].
-:::
+## Keep an old MkDocs URL working
 
-You're in familiar territory. Both tools are Python-native and use Markdown. The main change: MkDocs extensions become Bengal directives.
+Imagine a README links to `/install/`. Your first migration test is whether
+someone following that link still gets the installation instructions.
+In an empty scratch directory with both CLIs available, build one page
+twice. Use separate environments for the two commands if needed.
+
+```bash
+mkdir docs content
+printf 'site_name: Handbook\n' > mkdocs.yml
+printf '# Installation\n\nRun the installer.\n' > docs/install.md
+mkdocs build
+printf '[site]\ntitle = "Handbook"\n' > bengal.toml
+cp docs/install.md content/install.md
+bengal build
+```
+
+Check the exact file behind the old URL and a sentence from its body.
+
+```python
+from pathlib import Path
+
+for root in ("site", "public"):
+    page = Path(root) / "install/index.html"
+    assert page.is_file(), page
+    assert "Run the installer." in page.read_text(encoding="utf-8"), page
+```
+
+A silent run means both builds place the instructions at `/install/` under
+their respective site roots. If your old site used
+[`use_directory_urls: false`](https://www.mkdocs.org/user-guide/configuration/#use_directory_urls),
+the old link ends in `install.html`. Test that path and plan a redirect
+if it changes. Check your deployment prefix too.
+
+Now repeat with a page that uses an extension. If a notebook has a heading
+but no plot, [inspect the saved chart output](https://lbliii.github.io/bengal/docs/build-sites/write/authoring/notebooks/#why-a-jupyter-chart-disappears-on-a-static-page).
+For a broken code block or menu, [trace the published page](https://lbliii.github.io/lbliii/python-docs-troubleshooting/).
 
 ## Quick Wins (5 Minutes)
 
