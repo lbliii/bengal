@@ -57,12 +57,7 @@
     "api/bengal/rendering/template_functions/sharing/index.html -> {{ share_url('twitter', page) }}",
     "api/bengal/rendering/template_functions/sharing/index.html -> {{ twitter_share_url(page.absolute_href, page.title) }}",
     "api/bengal/rendering/template_functions/taxonomies/index.html -> {{ tag.href }}",
-    "authors/index.html -> https://lbliii.github.io/bengal/authors/index.txt",
-    "tracks/extension-developer/index.html -> https://lbliii.github.io/bengal/docs/build-sites/shortcodes/",
-    "tracks/versioning-expert/index.html -> https://lbliii.github.io/bengal/docs/build-sites/structure/cross-version-links/",
-    "tracks/versioning-expert/index.html -> https://lbliii.github.io/bengal/docs/build-sites/structure/directives/",
-    "tracks/versioning-expert/index.html -> https://lbliii.github.io/bengal/docs/build-sites/structure/folder-mode/",
-    "tracks/versioning-expert/index.html -> https://lbliii.github.io/bengal/docs/build-sites/structure/git-mode/"
+    "authors/index.html -> https://lbliii.github.io/bengal/authors/index.txt"
   ],
   "deep": [
     "4 clicks to api/bengal-demo-commerce/schemas/index.html",

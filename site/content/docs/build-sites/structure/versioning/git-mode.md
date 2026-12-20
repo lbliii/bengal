@@ -469,6 +469,6 @@ it is selected.
 
 ## Next Steps
 
-- [Cross-Version Links](../cross-version-links/) — Link between versions
-- [Version Directives](../directives/) — Mark version-specific content
-- [Folder Mode](../folder-mode/) — Alternative: folder-based versioning
+- [[docs/build-sites/structure/versioning/cross-version-links|Cross-Version Links]] — Link between versions
+- [[docs/build-sites/structure/versioning/directives|Version Directives]] — Mark version-specific content
+- [[docs/build-sites/structure/versioning/folder-mode|Folder Mode]] — Alternative: folder-based versioning

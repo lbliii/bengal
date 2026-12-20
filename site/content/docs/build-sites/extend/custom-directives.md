@@ -25,7 +25,7 @@ The public API lives in `bengal.parsing.backends.patitas.directives`. There is n
 
 Use a **shortcode** when output is simple HTML from args and you want template authors to add or customize without code. Use a **directive** when you need validation (e.g., YouTube 11-char ID), parent-child nesting, or structured errors.
 
-See [Template Shortcodes](../shortcodes/) for the template-only path.
+See [[docs/build-sites/extend/shortcodes|Template Shortcodes]] for the template-only path.
 
 ## Directive Basics
 
