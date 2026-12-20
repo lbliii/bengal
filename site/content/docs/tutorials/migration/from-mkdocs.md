@@ -61,6 +61,8 @@ Now repeat with a page that uses an extension. If a notebook has a heading
 but no plot, [inspect the saved chart output](https://lbliii.github.io/bengal/docs/build-sites/write/authoring/notebooks/#why-a-jupyter-chart-disappears-on-a-static-page).
 For a broken code block or menu, [trace the published page](https://lbliii.github.io/lbliii/python-docs-troubleshooting/).
 
+If a copied page goes missing, [check the YAML frontmatter](https://lbliii.github.io/lbliii/yaml-frontmatter-validator/) before changing the URL. Compare `draft: false` with `draft: "false"`. Only one is a boolean. The download shows the values passed into Bengal.
+
 ## Quick Wins (5 Minutes)
 
 ### What Works The Same
