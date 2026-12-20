@@ -28,8 +28,8 @@ published site's `llms.txt` is not the CLI, and the Connect to IDE button is not
 
 This page is for people **authoring** a Bengal site who want the CLI inside an
 MCP client. For files agents read on a published site, see
-[AI-Native Output](./ai-native-output/). For a button that installs a hosted
-docs MCP, see [Connect to IDE](./connect-to-ide/).
+[[docs/ship/ai-native-output|AI-Native Output]]. For a button that installs a hosted
+docs MCP, see [[docs/ship/connect-to-ide|Connect to IDE]].
 
 ## Three surfaces
 
@@ -82,15 +82,15 @@ bengal --llms-txt
 
 Prints an agent-readable catalog of the registered CLI. That stdout dump is not
 the site-level `llms.txt` file produced by `bengal build` — see
-[AI-Native Output](./ai-native-output/) for the published-site artifact.
+[[docs/ship/ai-native-output|AI-Native Output]] for the published-site artifact.
 
 ## See Also
 
-- [AI-Native Output](./ai-native-output/) — `llms.txt`, `agent.json`, and other
+- [[docs/ship/ai-native-output|AI-Native Output]] — `llms.txt`, `agent.json`, and other
   files for agents reading a published site
-- [Connect to IDE](./connect-to-ide/) — button for a hosted docs MCP (Bengal
+- [[docs/ship/connect-to-ide|Connect to IDE]] — button for a hosted docs MCP (Bengal
   does not provide that server)
 - [Writing Plugins](../../build-sites/extend/plugins/) — Python entry-point
   plugins; a different extension surface
-- [Output Formats](./output-formats/) — JSON, LLM text, and other
+- [[docs/ship/output-formats|Output Formats]] — JSON, LLM text, and other
   machine-readable outputs

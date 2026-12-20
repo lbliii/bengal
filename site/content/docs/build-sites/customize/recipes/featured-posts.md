@@ -282,7 +282,7 @@ Show different featured posts based on day:
 
 :::{seealso}
 
-- [Template Functions Reference](/docs/reference/template-functions/#section-properties) — Section properties including `featured_posts()` method
+- [[docs/reference/template-functions/page-properties#section-properties|Template Functions Reference]] — Section properties including `featured_posts()` method
 - [List Recent Posts](/docs/build-sites/customize/recipes/list-recent-posts/) — Recent posts pattern
 - [Filter by Tags](/docs/build-sites/customize/recipes/filter-by-tags/) — Tag-based filtering (including `is featured` test)
 

@@ -51,13 +51,13 @@ Critical — data loss, security, or irreversible action possible.
 
 :::{card} Cards
 :icon: layout
-:link: ./layout.md
+:link: /docs/reference/directives/layout/
 Two-column card grid for navigation and feature highlights.
 :::
 
 :::{card} Child Cards
 :icon: folder
-:link: ./layout.md
+:link: /docs/reference/directives/layout/
 Auto-generates cards from section children via `{child-cards}`.
 :::
 
@@ -106,9 +106,10 @@ Follow up with the next action.
 
 :::{/steps}
 
-:::{button} Get Started
-:link: /docs/get-started/
-:style: primary
+:::{button} /docs/get-started/
+:color: primary
+
+Get Started
 :::
 
 ## Code & Data
@@ -155,7 +156,7 @@ OpenAPI autodoc now generates one page per endpoint by default.
 - Keyboard: {kbd}`Ctrl+C`
 - Abbreviation: {abbr}`SSG (Static Site Generator)`
 - Inline math: {math}`E = mc^2`
-- Document link: {doc}`/docs/get-started/quickstart-writer`
+- [[docs/get-started/quickstart-writer|Open the writer quickstart]]
 
 ## Category Reference
 

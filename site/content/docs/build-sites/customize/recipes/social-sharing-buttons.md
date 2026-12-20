@@ -257,6 +257,6 @@ document.querySelector('.share-mastodon').addEventListener('click', function() {
 ```
 
 :::{seealso}
-- [Template Functions Reference](/docs/reference/template-functions/#social-sharing) — All share functions with parameters
-- [URL Functions](/docs/reference/template-functions/#url-functions) — `absolute_href` and other URL helpers
+- [[docs/reference/template-functions/page-properties#social-sharing|Template Functions Reference]] — All share functions with parameters
+- [[docs/reference/template-functions/linking-functions#url-filters|URL Functions]] — `absolute_href` and other URL helpers
 :::

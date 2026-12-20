@@ -307,6 +307,6 @@ Combine with author data:
 ```
 
 :::{seealso}
-- [Template Functions Reference](/docs/reference/template-functions/#section-properties) — Section properties
+- [[docs/reference/template-functions/page-properties#section-properties|Template Functions Reference]] — Section properties
 - [Featured Posts](/docs/build-sites/customize/recipes/featured-posts/) — Feature content
 :::

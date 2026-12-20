@@ -276,6 +276,6 @@ authors:
 ```
 
 :::{seealso}
-- [Template Functions Reference](/docs/reference/template-functions/#author-properties) — Author properties
+- [[docs/reference/template-functions/page-properties#author-properties|Template Functions Reference]] — Author properties
 - [Build a Multi-Author Blog](/docs/examples/sites/build-a-multi-author-blog/) — Full tutorial
 :::
