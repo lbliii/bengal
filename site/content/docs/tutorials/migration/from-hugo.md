@@ -676,7 +676,7 @@ Bengal doesn't have a module system. For shared content, use `:::{include}` dire
 :::{dropdown} Can I keep my custom shortcodes?
 :icon: question
 
-Convert them to Bengal directives or [[ext:kida:docs/syntax/functions|Kida functions]] (`{% def %}`). Common shortcodes (tabs, notices, figures) have built-in directive equivalents. See [Shortcode → Directive Translation](#shortcode--directive-translation) for mappings.
+Convert them to Bengal directives or [[ext:kida:docs/syntax/functions|Kida functions]] (`{% def %}`). Common shortcodes (tabs, notices, figures) have built-in directive equivalents. See [Shortcode → Directive Translation](#shortcode-directive-translation) for mappings.
 :::
 
 :::{dropdown} What about Hugo's image processing?
