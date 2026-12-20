@@ -1,9 +1,9 @@
 ---
 
 
-title: Notebooks
+title: "Publish Jupyter notebooks as static pages"
 nav_title: Notebooks
-description: Native Jupyter notebook support — drop .ipynb into content and build
+description: "Add an ipynb file to a Python static site. See its saved output in the built page and configure download or Colab links."
 weight: 35
 category: how-to
 icon: book
@@ -20,6 +20,18 @@ Bengal renders Jupyter notebooks (`.ipynb`) natively. Drop a notebook into your 
 :::{tip}
 **New to notebooks?** Follow the [[docs/build-sites/write/authoring/notebooks/setup|Setup Guide]] for a step-by-step walkthrough—add your first notebook, configure Download/Binder/Colab, and override metadata.
 :::
+
+## Try a notebook with saved output
+
+[Download the source notebook](https://raw.githubusercontent.com/lbliii/bengal/main/site/content/docs/build-sites/write/authoring/notebooks/hello-notebook.ipynb)
+and [open the published page](./hello-notebook/). The code cell prints
+`Bengal renders notebooks natively.` The file also stores that line as output.
+
+Copy the file beside a Markdown page in your site's `content/` directory
+and run `bengal build`. Change just the string in the code cell and build
+again. The displayed code changes, but the previous output remains until
+you run the cell in Jupyter and save it. Bengal reads the saved notebook
+without starting a kernel.
 
 ## How It Works
 

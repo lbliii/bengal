@@ -3,7 +3,7 @@
 
 site:
   # GitHub Pages project site: deployed at /bengal
-  baseurl: "/bengal"
+  baseurl: "https://lbliii.github.io/bengal"
 
 build:
   # Enable incremental builds
