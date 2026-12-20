@@ -1,7 +1,7 @@
 ---
-title: From MkDocs
+title: Migrate from MkDocs to Bengal and check your old URLs
 nav_title: MkDocs
-description: Onboarding guide for MkDocs and Material for MkDocs users migrating to Bengal
+description: Build the same page in MkDocs and Bengal, check the old link, then move Material navigation, Markdown extensions and configuration.
 weight: 15
 tags:
 - persona-migrator
@@ -16,15 +16,12 @@ keywords:
 - python documentation
 ---
 
-# Bengal for MkDocs Users
+# Migrate from MkDocs to Bengal and check your old URLs
 
-
-:::{note}
-**Do I need this?** Yes when migrating from MkDocs. For shared steps across
-all platforms, start at [[docs/tutorials/migration|Migration hub]].
-:::
-
-You're in familiar territory. Both tools are Python-native and use Markdown. The main change: MkDocs extensions become Bengal directives.
+Keep a copy of your MkDocs build while you move the handbook. Start with
+a link readers already use, then compare the Markdown extensions, navigation
+and theme on that page. For steps shared by all platforms, see the
+[[docs/tutorials/migration|migration hub]].
 
 ## Keep an old MkDocs URL working
 
