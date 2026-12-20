@@ -167,6 +167,10 @@ excerpt generation, and pagination so custom content behavior stays in Python.
 
 ---
 
+Moving from MkDocs? [Check an old URL against both builds](https://lbliii.github.io/bengal/docs/tutorials/migration/from-mkdocs/#keep-an-old-mkdocs-url-working).
+If [a Jupyter chart disappears on the static page](https://lbliii.github.io/bengal/docs/build-sites/write/authoring/notebooks/#why-a-jupyter-chart-disappears-on-a-static-page), inspect its saved output.
+[Find other docs build problems by symptom](https://lbliii.github.io/lbliii/python-docs-troubleshooting/).
+
 ## Configuration
 
 <details>
