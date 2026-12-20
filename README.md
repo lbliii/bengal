@@ -171,6 +171,8 @@ Moving from MkDocs? [Check an old URL against both builds](https://lbliii.github
 If [a Jupyter chart disappears on the static page](https://lbliii.github.io/bengal/docs/build-sites/write/authoring/notebooks/#why-a-jupyter-chart-disappears-on-a-static-page), inspect its saved output.
 [Find other docs build problems by symptom](https://lbliii.github.io/lbliii/python-docs-troubleshooting/).
 
+[Validate YAML frontmatter](https://lbliii.github.io/lbliii/yaml-frontmatter-validator/) · [Download the Python example](https://lbliii.github.io/lbliii/assets/labs/bengal.zip)
+
 ## Configuration
 
 <details>
