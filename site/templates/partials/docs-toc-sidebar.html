@@ -1,0 +1,20 @@
+{# The page hero replaces the first H1. Nested directives can also
+   contribute duplicate entries to the parsed outline. Filter before
+   grouping so valid child headings remain in the sidebar. #}
+{% from 'partials/navigation-components.html' import toc %}
+
+{% if toc_items %}
+  {% let visible_items = [] %}
+  {% if content and '/docs/' in (page?.href ?? '') %}
+    {% let targets = content | regex_findall('<h[1-6][^>]* id="([^"]+)"') %}
+    {% for item in toc_items %}
+      {% if item.id in targets %}
+        {% let _ = visible_items.append(item) %}
+      {% end %}
+    {% end %}
+  {% end %}
+  <aside class="docs-toc" role="complementary" aria-label="Table of contents">
+    {% include 'partials/graph-contextual.html' %}
+    {{ toc(toc_items=visible_items or toc_items, toc=toc, page=page) }}
+  </aside>
+{% end %}

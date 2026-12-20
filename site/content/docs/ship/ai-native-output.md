@@ -47,7 +47,7 @@ Every `bengal build` produces these files automatically:
 | `robots.txt` | Content Signal directives | Crawlers respecting your policies |
 | `.well-known/content-signals.json` | Machine-readable policy manifest | Automated compliance checks |
 
-All formats respect your [Content Signals](#content-signals) policies. Denied pages simply don't get machine-readable files generated.
+All formats respect your [Content Signals](#content-signals-who-can-use-what) policies. Denied pages simply don't get machine-readable files generated.
 
 ## Content Signals: Who Can Use What
 
