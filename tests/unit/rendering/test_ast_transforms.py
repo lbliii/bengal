@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast
 
+import pytest
+
 from bengal.parsing.ast.transforms import (
     add_baseurl_to_ast,
     normalize_md_links_in_ast,
@@ -130,11 +132,25 @@ class TestNormalizeMdLinksInAST:
         result = normalize_md_links_in_ast(ast)
         assert _n(result[0])["url"] == "/docs/guide/"
 
-    def test_external_link_unchanged(self) -> None:
-        """normalize_md_links_in_ast leaves external links unchanged."""
-        ast: list[ASTNode] = [{"type": "link", "url": "https://example.com", "children": []}]
+    @pytest.mark.parametrize(
+        ("url", "expected"),
+        [
+            ("https://example.com/README.md", "https://example.com/README.md"),
+            ("//example.com/file.md", "//example.com/file.md"),
+            ("//example.com/index.md#intro", "//example.com/index.md#intro"),
+            ("git+ssh://host/repo.md", "git+ssh://host/repo.md"),
+            ("https://example.com/doc.md?raw=1#top", "https://example.com/doc.md?raw=1#top"),
+            ("?download=README.md", "?download=README.md"),
+            ("#intro.md", "#intro.md"),
+            ("/docs/myindex.md", "/docs/myindex/"),
+            ("docs/page.md#intro", "docs/page/#intro"),
+            ("./_index.md?lang=en#start", "./?lang=en#start"),
+        ],
+    )
+    def test_normalizes_only_local_markdown_paths(self, url: str, expected: str) -> None:
+        ast: list[ASTNode] = [{"type": "link", "url": url, "children": []}]
         result = normalize_md_links_in_ast(ast)
-        assert _n(result[0])["url"] == "https://example.com"
+        assert _n(result[0])["url"] == expected
 
 
 class TestAddBaseurlToAST:

@@ -28,6 +28,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from bengal.utils.paths.url_normalization import normalize_md_link
+
 if TYPE_CHECKING:
     from collections.abc import Callable
 
@@ -117,7 +119,7 @@ def transform_links_in_ast(
 
 def normalize_md_links_in_ast(ast: list[ASTNode]) -> list[ASTNode]:
     """
-    Convert .md links to clean URLs at AST level.
+    Convert local .md links to clean URLs, preserving query strings and fragments.
 
     Transforms:
     - ./folder-mode.md  ->  ./folder-mode/
@@ -140,30 +142,7 @@ def normalize_md_links_in_ast(ast: list[ASTNode]) -> list[ASTNode]:
 
     """
 
-    def normalize(url: str) -> str:
-        if not url.endswith(".md"):
-            return url
-
-        # Handle _index.md -> parent directory
-        if url.endswith("/_index.md"):
-            clean_path = url[:-10] + "/"  # Strip /_index.md, add /
-            if clean_path == "/":
-                clean_path = "./"
-            return clean_path
-        if url.endswith("_index.md"):
-            # Just "_index.md" with no path prefix
-            return "./"
-        if url.endswith("/index.md"):
-            clean_path = url[:-9] + "/"  # Strip /index.md, add /
-            return clean_path
-        if url.endswith("index.md"):
-            # Just "index.md" with no path prefix
-            return "./"
-
-        # Regular .md file -> strip extension, add trailing slash
-        return url[:-3] + "/"
-
-    return transform_links_in_ast(ast, normalize)
+    return transform_links_in_ast(ast, normalize_md_link)
 
 
 def add_baseurl_to_ast(ast: list[ASTNode], baseurl: str) -> list[ASTNode]:

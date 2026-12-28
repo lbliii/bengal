@@ -37,6 +37,16 @@ class TestHybridHTMLTransformer:
 class TestMarkdownLinkNormalization:
     """Tests for .md link normalization."""
 
+    def test_only_local_markdown_pages_are_rewritten(self) -> None:
+        transformer = HybridHTMLTransformer("/bengal")
+        html = (
+            '<a href="https://github.com/org/repo/blob/main/ROADMAP.md">Roadmap</a>'
+            '<a href="//cdn.example/guide.md#top">Remote</a>'
+            '<a href="/docs/page.md?lang=en#intro">Page</a>'
+        )
+        expected = html.replace("/docs/page.md?", "/bengal/docs/page/?")
+        assert transformer.transform(html) == expected
+
     def test_simple_md_link(self):
         """Simple .md link should become clean URL."""
         transformer = HybridHTMLTransformer()
