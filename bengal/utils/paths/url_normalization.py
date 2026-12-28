@@ -190,6 +190,25 @@ def split_url_path(url: str) -> list[str]:
     return stripped.split("/") if stripped else []
 
 
+_URL_SCHEME = re.compile(r"\s*[a-zA-Z][a-zA-Z0-9+.-]*:")
+
+
+def normalize_md_link(url: str) -> str:
+    """Convert only local Markdown page paths, keeping query strings and fragments intact."""
+    if ".md" not in url or url.lstrip().startswith("//") or (":" in url and _URL_SCHEME.match(url)):
+        return url
+
+    path = url.partition("#")[0].partition("?")[0]
+    if not path.endswith(".md"):
+        return url
+
+    parent, slash, name = path.rpartition("/")
+    suffix = url[len(path) :]
+    if name in ("index.md", "_index.md"):
+        return (parent + slash or "./") + suffix
+    return path[:-3] + "/" + suffix
+
+
 def clean_md_path(path: str) -> str:
     """
     Clean a markdown file path for URL use.

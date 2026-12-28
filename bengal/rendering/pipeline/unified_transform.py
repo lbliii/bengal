@@ -33,6 +33,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from bengal.rendering.link_transformer import normalize_md_links
 from bengal.utils.observability.logger import get_logger
 
 logger = get_logger(__name__)
@@ -85,11 +86,6 @@ class HybridHTMLTransformer:
         if self.baseurl and not self.baseurl.startswith(("http://", "https://", "file://", "/")):
             self.baseurl = "/" + self.baseurl
 
-        # Compiled regex patterns for link transformations
-        # Pattern for .md links: href="...md" or href='...md' with optional #anchor
-        # Captures: (href)(quote)(path.md)(optional #anchor)
-        self._md_pattern = re.compile(r'(href)=(["\'])([^"\'#]*?\.md)(#[^"\']*)?\2')
-
         # Pattern for internal links: href="/..." or src="/..."
         # Excludes external URLs (http/https) and anchors (#)
         self._internal_pattern = re.compile(r'(href|src)=(["\'])(/(?!/)[^"\'#][^"\']*)\2')
@@ -120,7 +116,7 @@ class HybridHTMLTransformer:
 
             # Step 2: Normalize .md links (quick rejection via substring check)
             if ".md" in result:
-                result = self._md_pattern.sub(self._md_replacer, result)
+                result = normalize_md_links(result)
 
             # Step 3: Transform internal links with baseurl (quick rejection)
             if self.should_transform_links and '="/' in result:
@@ -137,39 +133,6 @@ class HybridHTMLTransformer:
                 action="returning_original_html",
             )
             return html
-
-    def _md_replacer(self, match: re.Match[str]) -> str:
-        """
-        Transform .md link to clean URL, preserving anchors.
-
-        Handles special cases:
-        - ./page.md -> ./page/
-        - ./page.md#section -> ./page/#section
-        - ./_index.md -> ./
-        - ../other.md -> ../other/
-        - path/page.md -> path/page/
-        """
-        attr = match.group(1)
-        quote = match.group(2)
-        path = match.group(3)
-        anchor = match.group(4) or ""  # Optional #anchor
-
-        # Handle _index.md and index.md special cases
-        if path.endswith("/_index.md"):
-            clean = path[:-10] + "/"
-            if clean == "/":
-                clean = "./"
-        elif path.endswith("_index.md"):
-            clean = "./"
-        elif path.endswith("/index.md"):
-            clean = path[:-9] + "/"
-        elif path.endswith("index.md"):
-            clean = "./"
-        else:
-            # Regular .md file -> strip extension, add trailing slash
-            clean = path[:-3] + "/"
-
-        return f"{attr}={quote}{clean}{anchor}{quote}"
 
     def _internal_replacer(self, match: re.Match[str]) -> str:
         """

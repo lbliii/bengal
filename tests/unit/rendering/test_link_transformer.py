@@ -242,11 +242,18 @@ class TestNormalizeMdLinks:
 
     def test_preserves_external_links(self):
         """Test that external links are not transformed."""
-        html = '<a href="https://example.com/guide.md">External</a>'
-        result = normalize_md_links(html)
-        # External links with .md are still transformed (this is by design)
-        # as the regex doesn't check for protocol
-        assert "guide/" in result
+        html = (
+            '<a href="https://github.com/org/repo/blob/main/README.md">File</a>'
+            '<a href="//example.com/index.md#intro">Index</a>'
+            '<a href="https://example.com/page.md?raw=1#intro">Raw</a>'
+        )
+        assert normalize_md_links(html) == html
+
+    def test_normalizes_only_the_local_path(self) -> None:
+        html = """<a href='../guide.md?lang=en#top'>Guide</a><a href="?file=guide.md">Query</a>"""
+        assert normalize_md_links(html) == (
+            """<a href='../guide/?lang=en#top'>Guide</a><a href="?file=guide.md">Query</a>"""
+        )
 
     def test_handles_multiple_links(self):
         """Test that multiple .md links are all transformed."""

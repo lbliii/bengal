@@ -22,7 +22,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from bengal.utils.observability.logger import get_logger
+from bengal.utils.observability.logger import LogLevel, get_logger
+from bengal.utils.paths.url_normalization import normalize_md_link
 
 logger = get_logger(__name__)
 
@@ -162,9 +163,23 @@ def get_baseurl(config: dict[str, Any]) -> str:
     return baseurl.rstrip("/")
 
 
+# Only consider hrefs whose path ends in .md, before any query string or fragment.
+_MD_LINK_PATTERN = re.compile(r'href=(["\'])([^"\'?#]*\.md(?:[?#][^"\']*)?)\1')
+
+
+def _replace_md_link(match: re.Match[str]) -> str:
+    quote, url = match.groups()
+    normalized = normalize_md_link(url)
+    if normalized == url:
+        return match[0]
+    if logger.level is LogLevel.DEBUG:
+        logger.debug("normalized_md_link", original=url, normalized=normalized)
+    return f"href={quote}{normalized}{quote}"
+
+
 def normalize_md_links(html: str) -> str:
     """
-    Transform .md links to clean URLs.
+    Transform local .md links to clean URLs, preserving query strings and fragments.
 
     Converts markdown-style file links to clean URLs:
     - ./folder-mode.md  ->  ./folder-mode/
@@ -193,42 +208,4 @@ def normalize_md_links(html: str) -> str:
     if not html:
         return html
 
-    # Match href="...md" or href='...md' (links ending in .md, optionally with anchor)
-    # Excludes external URLs (http/https) and Python file references (.py.md edge case)
-    # Captures: (href)(quote)(path.md)(optional #anchor)
-    pattern = r'(href)=(["\'])([^"\'#]*?\.md)(#[^"\']*)?\2'
-
-    def replace_md_link_with_anchor(match: re.Match[str]) -> str:
-        """Replace .md link with clean URL, preserving anchor."""
-        attr = match.group(1)  # href
-        quote = match.group(2)  # ' or "
-        path = match.group(3)  # the path ending in .md (without anchor)
-        anchor = match.group(4) or ""  # optional #anchor
-
-        # Handle _index.md -> parent directory
-        if path.endswith("/_index.md"):
-            clean_path = path[:-10] + "/"  # Strip /_index.md, add /
-            if clean_path == "/":
-                clean_path = "./"
-        elif path.endswith("_index.md"):
-            # Just "_index.md" with no path prefix
-            clean_path = "./"
-        elif path.endswith("/index.md"):
-            clean_path = path[:-9] + "/"  # Strip /index.md, add /
-        elif path.endswith("index.md"):
-            # Just "index.md" with no path prefix
-            clean_path = "./"
-        else:
-            # Regular .md file -> strip extension, add trailing slash
-            clean_path = path[:-3] + "/"
-
-        logger.debug(
-            "normalized_md_link",
-            original=path,
-            normalized=clean_path,
-            anchor=anchor,
-        )
-
-        return f"{attr}={quote}{clean_path}{anchor}{quote}"
-
-    return re.sub(pattern, replace_md_link_with_anchor, html)
+    return _MD_LINK_PATTERN.sub(_replace_md_link, html)
