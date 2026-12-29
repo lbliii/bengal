@@ -14,10 +14,14 @@ globals, template inheritance). These tests focus on:
 from __future__ import annotations
 
 import json
+from datetime import date, datetime
 from pathlib import Path
 
 import pytest
-from kida import Environment, FileSystemLoader
+from kida import Environment, Template
+
+from bengal.core.site import Site
+from bengal.rendering.engines.kida import KidaTemplateEngine
 
 # Path to default theme templates
 TEMPLATES_DIR = Path(__file__).parent.parent.parent / "bengal" / "themes" / "default" / "templates"
@@ -524,7 +528,7 @@ class TestArticleJsonLd:
             self.type = page_type
             self.title = "Sample Page"
             self.description = "A sample description."
-            self.date = None
+            self.date: date | str | None = None
             self.author = None
             self.word_count = 123
             self.toc_items = []
@@ -537,15 +541,23 @@ class TestArticleJsonLd:
         author = None
 
     @pytest.fixture
-    def jsonld_template(self):
-        env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)), autoescape=False)
-        # The partial calls hasattr(); the real engine registers it as a global.
-        env.add_global("hasattr", hasattr)
-        return env.get_template("partials/article-jsonld.html")
+    def jsonld_template(self, tmp_path: Path) -> Template:
+        engine = KidaTemplateEngine(Site(root_path=tmp_path))
+        return engine.env.get_template("partials/article-jsonld.html")
 
-    def _render_script_body(self, template, page_type: str) -> str:
+    def _render_script_body(
+        self,
+        template: Template,
+        page_type: str,
+        *,
+        published: date | str | None = None,
+        **metadata: date | str,
+    ) -> str:
+        page = self._Page(page_type)
+        page.date = published
+        page.metadata.update(metadata)
         rendered = template.render(
-            page=self._Page(page_type),
+            page=page,
             site=self._Site(),
             config={},
             section=None,
@@ -563,6 +575,26 @@ class TestArticleJsonLd:
         # The pre-fix bug emitted bare `TechArticle,` here, which is invalid JSON.
         data = json.loads(body)
         assert data["@type"] == "TechArticle"
+        assert "datePublished" not in data
+        assert "dateModified" not in data
+
+    def test_article_dates_are_quoted_iso_strings(self, jsonld_template: Template) -> None:
+        body = self._render_script_body(
+            jsonld_template,
+            "doc",
+            published=datetime(2026, 12, 13, 14, 30),
+            lastmod=date(2026, 12, 19),
+        )
+        data = json.loads(body)
+        assert data["datePublished"] == "2026-12-13T14:30:00"
+        assert data["dateModified"] == "2026-12-19"
+
+    def test_updated_string_without_publication_date(self, jsonld_template: Template) -> None:
+        updated = "2026-12-20T05:30:00+02:00"
+        body = self._render_script_body(jsonld_template, "post", updated=updated)
+        data = json.loads(body)
+        assert "datePublished" not in data
+        assert data["dateModified"] == updated
 
     def test_post_page_jsonld_is_valid_json_with_blogposting_type(self, jsonld_template):
         """A post page must emit parseable JSON-LD with a quoted BlogPosting @type."""

@@ -23,11 +23,11 @@ Usage in base.html head:
   "headline": {{ page.title | tojson }},
   "description": {{ (page.description ?? page.summary ?? '') | tojson }},
   {%- if page.date %}
-  "datePublished": {{ page.date.isoformat() if page.date is defined and hasattr(page.date, 'isoformat') else page.date | tojson }},
+  "datePublished": {{ (page.date.isoformat() if page.date.isoformat is defined else page.date) | tojson }},
   {% end %}
   {%- set last_mod = page.metadata.get('lastmod') ?? page.metadata.get('last_modified') ?? page.metadata.get('updated') %}
   {%- if last_mod %}
-  "dateModified": {{ (last_mod.isoformat() if hasattr(last_mod, 'isoformat') else last_mod) | tojson }},
+  "dateModified": {{ (last_mod.isoformat() if last_mod.isoformat is defined else last_mod) | tojson }},
   {% end %}
   {%- if page.author ?? site.author %}
   "author": {
